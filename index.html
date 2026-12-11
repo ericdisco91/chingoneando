@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chingoneando Podcast</title>
+<meta name="claude:search" content="Sitio web de un podcast en español: foto grande del host en su estudio, episodios recientes con botones a YouTube, Spotify y Apple, sección semanal de reflexiones, lista completa de episodios con buscador y filtros, y formulario para ser invitado. Estilo editorial en gris claro y verde azulado oscuro con acentos naranjas, parecido a la página de un podcast de entrevistas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-icons-font@14.15.0/font/simple-icons.min.css">
+<style>
+:root{color-scheme:light;--bg:#eef1f1;--paper:#fff;--ink:#0d1517;--mute:#5a6a6d;--line:#d5dcdd;--teal:#0e8992;--cyan:#22d3dc;--deep:#05262b;--warm:#f59a4a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Inter Tight",Montserrat,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px)}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--ink);font-weight:600;font-size:14px;text-decoration:none;background:transparent;color:var(--ink)}
+.pill:hover{background:var(--ink);color:var(--bg)}
+.pill.hot{background:var(--warm);border-color:var(--warm);color:#1d0f02}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#05262bf2;backdrop-filter:blur(8px);border-bottom:1px solid #14535b}
+nav .wrap{display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav img{height:clamp(32px,4vw,44px);width:auto}
+nav .l{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+nav .l a{text-decoration:none;font-weight:600;font-size:14px;padding:9px 12px;border-radius:999px;color:#a9cfd2}
+nav .l a:hover{background:#0a3a41;color:#fff}
+@media(max-width:600px){nav .l a{padding:7px 8px;font-size:13px}}
+</style>
+<nav><div class="wrap">
+  <a href="#inicio" aria-label="Inicio"><img src="logo-full.png" alt="Chingoneando Podcast"></a>
+  <div class="l">
+    <a href="#episodios">Episodios</a>
+    <a href="#monday">Two Minutes Monday</a>
+    <a href="#invitado">Ser invitado</a>
+  </div>
+</div></nav>
+
+<style>
+.top{position:relative;background:var(--deep);color:#eefafa;padding:0}
+.top .bg{margin:0;position:relative;height:clamp(460px,62vw,860px)}
+.top .bg img{width:100%;height:100%;object-fit:cover;object-position:52% 22%}
+.top .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#05262b 0%,#05262bd9 18%,transparent 48%)}
+.top .wrap{position:relative;z-index:1;margin:-190px auto 0;max-width:1240px;padding:0 max(5vw,16px) clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:end;gap:20px 40px}
+.top .quote{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(24px,3vw,38px);line-height:1.12;color:#fff;margin:0 0 12px;max-width:20ch}
+.top .facts{display:flex;flex-wrap:wrap;gap:6px 0;margin:0;font-size:14px;font-weight:600;color:#9fc7ca}
+.top .facts span+span::before{content:"·";margin:0 10px;color:var(--warm)}
+.newep{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 16px 10px 10px;width:min(100%,500px);border-radius:16px;background:#031a1ee6;border:1px solid #ffffff1f;text-decoration:none;color:#fff}
+.newep:hover{border-color:var(--warm)}
+.newep img{width:76px;height:76px;border-radius:10px;object-fit:cover}
+.newep .t{display:flex;flex-direction:column;gap:2px}
+.newep small{font-size:13px;font-weight:600;color:var(--warm)}
+.newep b{font-size:17px;line-height:1.2}
+.newep i{font-family:"Playfair Display",Georgia,serif;color:#cdeff1}
+.newep .go{background:var(--warm);color:#1d0f02;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;white-space:nowrap}
+.plats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.plats a{min-height:40px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;border:1.5px solid #ffffff40;color:#e6f7f8;text-decoration:none;font-size:14px;font-weight:600}
+.plats a:hover{border-color:#fff;color:#fff}
+.photo{position:relative;margin:0;background:#0c6f78}
+.photo img{width:100%;height:clamp(300px,52vw,720px);object-fit:cover;object-position:center 30%}
+.photo figcaption{position:absolute;left:max(5vw,16px);bottom:18px;background:#031a1ecc;color:#fff;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600}
+@media(max-width:860px){.top .wrap{grid-template-columns:minmax(0,1fr);margin-top:-120px}}
+@media(max-width:600px){.top .bg{height:auto;aspect-ratio:1}.top .wrap{margin-top:-70px}}
+@media(max-width:480px){.newep{grid-template-columns:60px minmax(0,1fr)}.newep img{width:60px;height:60px}.newep .go{grid-column:1/-1;text-align:center}}
+</style>
+<header id="inicio">
+  <div class="top">
+    <figure class="bg"><picture><source media="(max-width:600px)" srcset="hero-eric-m.jpg"><img src="hero-eric.jpg" alt="Eric con C, host de Chingoneando, en su estudio" width="2200" height="1467"></picture></figure>
+    <div class="wrap">
+      <div>
+        <p class="quote">“El conocimiento vale más que el dinero.”</p>
+        <p class="facts"><span>Eric con C</span><span>75 episodios</span><span>Temporada 4</span><span>Toronto</span></p>
+      </div>
+      <div>
+        <a class="newep" href="https://www.youtube.com/@ericconc91/search?query=%2375">
+          <img src="ep75.jpg" alt="" width="900" height="900">
+          <span class="t"><small>Nuevo episodio · #75</small><b>Nunca pierdas las ganas de vivir</b><i>con Luis Farfán</i></span>
+          <span class="go">Ver ▶</span>
+        </a>
+        <div class="plats">
+          <a href="https://open.spotify.com/show/1FhghdQYFNCk3wc2WBR9wq">Spotify</a>
+          <a href="https://podcasts.apple.com/us/podcast/chingoneando/id1830393336">Apple Podcasts</a>
+          <a href="https://www.youtube.com/@ericconc91">YouTube</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<style>
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+.intro h2{font-size:clamp(26px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em}
+.intro p{color:var(--mute);margin:0 0 14px;font-size:17px}
+.intro .q{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--ink);font-size:20px}
+@media(max-width:800px){.intro .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="intro band"><div class="wrap">
+  <h2>Pláticas sin filtro con personas interesantes compartiendo conocimiento y experiencias.</h2>
+  <div>
+    <p>Chingoneando nació en Toronto en noviembre de 2023 como una forma de conocer gente nueva. Hoy es un espacio para hablar de conocimiento, emprendimiento, mentalidad e inmigración, y hacernos esas preguntas que no son comunes.</p>
+  </div>
+</div></section>
+
+
+
+
+<style>
+.feat{background:var(--paper);border-block:1px solid var(--line)}
+.feat .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+.feat .head p{color:var(--mute);margin:6px 0 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px;margin-top:26px}
+.card{display:flex;flex-direction:column;gap:8px}
+.card .im{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(150deg,#1bb8c2,#063940);display:flex;align-items:flex-end;padding:14px;color:#fff;text-decoration:none}
+.card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .im span{position:relative;font-family:Anton,Impact,sans-serif;font-size:44px;line-height:1;text-shadow:0 2px 12px #0006}
+.card h3{font-size:19px;line-height:1.22;margin-top:6px}
+.card .g{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--teal)}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card .b{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.card .b .pill{min-height:40px;padding:8px 14px;font-size:13px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="feat band" id="recientes"><div class="wrap">
+  <div class="head"><div><h2>Episodios recientes</h2><p>Lo más nuevo de Chingoneando.</p></div><a class="pill" href="#episodios">Ver todos</a></div>
+  <div class="cards" id="feat"></div>
+</div></section>
+<style>
+.tmm{background:var(--deep);color:#eefafa}
+.tmm .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.tmm h2{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;font-size:clamp(44px,7vw,84px);line-height:.98;color:#fff}
+.tmm h2 span{color:var(--cyan)}
+.tmm p{color:#b8d6d8;margin:0 0 14px;font-size:17px}
+.tm{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:18px;margin-top:22px;padding:14px;border-radius:16px;background:#0a3a41;border:1px solid #14535b}
+.tth{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:9/12;border-radius:10px;background:linear-gradient(160deg,#0b2f33,#031a1e);text-decoration:none;color:#fff;text-align:center;overflow:hidden}
+.tth span{font-family:Anton,Impact,sans-serif;font-size:26px;line-height:1.05}
+.tth em{font-style:normal;color:#ffd21f;font-size:36px}
+.tth i{position:absolute;right:10px;bottom:10px;font-style:normal;background:var(--warm);color:#1d0f02;border-radius:999px;width:34px;height:34px;display:grid;place-items:center;font-size:14px}
+.tb{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.tb small{color:var(--warm);font-weight:700;font-size:13px}
+.tb h3{color:#fff;font-size:22px;line-height:1.2}
+.tb p{margin:0;font-size:15px;color:#b8d6d8}
+@media(max-width:520px){.tm{grid-template-columns:minmax(0,1fr)}.tth{aspect-ratio:16/9}}
+.tmm .soon{margin-top:18px;padding:18px 20px;border:1.5px dashed #2a5f66;border-radius:12px;color:#d9eff0}
+.tmm .soon b{display:block;color:#fff;font-size:17px;margin-bottom:4px}
+@media(max-width:800px){.tmm .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="tmm band" id="monday"><div class="wrap">
+  <h2>Two Minutes <span>Monday</span></h2>
+  <div>
+    <p>Cada lunes, dos minutos con algo que aprendí: de la vida lejos de casa, de los invitados y de mis propios errores.</p>
+    <p>Sin rodeos y sin fórmulas. Lo que me ha servido a mí, por si te sirve a ti.</p>
+    <article class="tm">
+      <a class="tth" href="https://www.youtube.com/shorts/_21ofCCriII" aria-label="Ver el video en YouTube"><span>MIEDO AL<br><em>DINERO</em></span><i>▶</i></a>
+      <div class="tb">
+        <small>#1 · Lunes 7 de diciembre de 2026</small>
+        <h3>Tengo 35 años y me daba miedo ver mi dinero</h3>
+        <p>Mis finanzas eran un desastre y no las quería ver. A los 35 no tenía nada planeado para el futuro ni sabía nada de inversiones. El miedo al dinero es algo que mucha gente siente y casi nadie dice en voz alta, así que aquí lo digo yo.</p>
+        <a class="pill hot" href="https://www.youtube.com/shorts/_21ofCCriII">▶ Ver en YouTube</a>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+
+
+
+
+<style>
+.subs .head{max-width:720px}
+.subs .head p{color:var(--mute);margin:10px 0 0;font-size:17px}
+.plist{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(14px,2.4vw,28px);margin-top:28px}
+.plist a{display:grid;place-items:center;width:clamp(64px,8vw,84px);aspect-ratio:1;border-radius:50%;background:var(--paper);border:1.5px solid var(--line);color:var(--c);font-size:clamp(30px,3.6vw,40px);text-decoration:none;transition:transform .15s,border-color .15s}
+.plist a:hover{transform:translateY(-3px);border-color:var(--c)}
+</style>
+<section class="subs band" id="escuchar"><div class="wrap">
+  <div class="head">
+    <h2>Escúchalo donde sea que escuches tus podcasts</h2>
+    <p>Chingoneando está en audio en todas estas apps. Elige la tuya y dale seguir para no perderte ningún episodio.</p>
+  </div>
+  <div class="plist">
+    <a href="https://open.spotify.com/show/1FhghdQYFNCk3wc2WBR9wq" aria-label="Spotify" title="Spotify" style="--c:#1db954"><i class="si si-spotify"></i></a>
+    <a href="https://podcasts.apple.com/us/podcast/chingoneando/id1830393336" aria-label="Apple Podcasts" title="Apple Podcasts" style="--c:#9933cc"><i class="si si-applepodcasts"></i></a>
+    <a href="https://music.amazon.com/podcasts/c323fca5-84dc-4e5b-a549-85a50bdc3e1d" aria-label="Amazon Music" title="Amazon Music" style="--c:#1a98ff"><i class="si si-amazonmusic"></i></a>
+    <a href="https://castbox.fm/channel/id6757140" aria-label="Castbox" title="Castbox" style="--c:#f55b23"><i class="si si-castbox"></i></a>
+    <a href="https://www.iheart.com/podcast/269-chingoneando-348826728/" aria-label="iHeartRadio" title="iHeartRadio" style="--c:#c6002b"><i class="si si-iheartradio"></i></a>
+  </div>
+</div></section>
+
+
+
+
+
+<style>
+.cta{background:var(--warm);color:#1d0f02}
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.cta p{margin:10px 0 0;max-width:58ch;font-weight:500}
+.cta .pill{background:#1d0f02;border-color:#1d0f02;color:#fff4ea}
+</style>
+<section class="cta band" id="invitado"><div class="wrap">
+  <div>
+    <h2>¿Quieres ser invitado?</h2>
+    <p>Si tienes una historia, un oficio, un negocio o un conocimiento que valga la pena compartir, cuéntame de ti. Grabamos en Toronto.</p>
+  </div>
+  <a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLSd5JmlzSJWFIk5kYZRDS8JXBNM4vTId3jxO6hfv8ZUHIusMLA/viewform">Llenar formulario</a>
+</div></section>
+
+<style>
+.all .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.all .head p{color:var(--mute);margin:6px 0 0}
+#q{width:min(100%,340px);min-height:44px;font:inherit;font-size:16px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chips button{min-height:40px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--mute);font:600 14px Montserrat,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.rows{border-top:1px solid var(--line);margin-top:14px}
+.ep{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:6px 18px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.ep .n{font-family:Anton,Impact,sans-serif;font-size:30px;line-height:1;color:var(--teal)}
+.ep h3{font-size:18px;line-height:1.25}
+.ep .m{font-size:14px;color:var(--mute);margin-top:4px}
+.ep .m i{font-family:"Playfair Display",Georgia,serif;color:var(--ink)}
+.ep p{margin:6px 0 0;color:var(--mute);font-size:15px;max-width:70ch}
+.ep .b{display:flex;gap:8px;flex-wrap:wrap}
+.ep .b .pill{min-height:40px;padding:8px 14px;font-size:13px}
+@media(max-width:700px){.ep{grid-template-columns:54px minmax(0,1fr)}.ep .n{font-size:24px}.ep .b{grid-column:2}}
+.empty{color:var(--mute);padding:24px 0}
+.morebox{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:22px}
+.more{margin:0;font-size:14px;color:var(--mute)}
+.ep .b{align-items:center}
+.ep .b .yt{background:var(--warm);border-color:var(--warm);color:#1d0f02}
+.ep .b .yt:hover{background:#e8873a}
+.ep .au{display:flex;gap:4px;align-items:center}
+.ep .au a{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--mute);font-size:17px;text-decoration:none}
+.ep .au a:hover{background:#dde4e5;color:var(--ink)}
+</style>
+<section class="all band" id="episodios"><div class="wrap">
+  <div class="head">
+    <div><h2>Todos los episodios</h2><p>Busca por tema, invitado o número.</p></div>
+    <input id="q" type="search" placeholder="Ej. migración, Gabo, #60" aria-label="Buscar episodios">
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="rows" id="list"></div>
+  <p class="empty" id="empty" hidden>No encontré episodios con eso. Prueba otra palabra.</p>
+  <div class="morebox"><button type="button" class="pill" id="more">Mostrar todos los episodios</button>
+  <p class="more">Aquí están del #44 al #75. Los anteriores están completos en <a href="https://www.youtube.com/@ericconc91">YouTube</a>.</p></div>
+</div></section>
+
+
+
+<style>
+footer{background:var(--deep);color:#cfe6e8}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
+footer img{width:min(100%,300px);height:auto}
+footer h4{margin:0 0 10px;font-size:14px;color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+footer a{text-decoration:none;font-size:14px;color:#a9cfd2;display:inline-block;padding:5px 0}
+footer a:hover{color:#fff}
+footer small{grid-column:1/-1;font-size:13px;color:#7fa9ad;border-top:1px solid #14535b;padding-top:18px}
+footer p{font-size:14px;margin:14px 0 0;max-width:36ch}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="band"><div class="wrap">
+  <div><img src="logo-full.png" alt="Chingoneando Podcast"><p>Un podcast de Eric con C, desde Toronto.</p></div>
+  <nav aria-label="Explorar" style="all:unset"><h4>Explorar</h4><ul><li><a href="#episodios">Episodios</a></li><li><a href="#monday">Two Minutes Monday</a></li><li><a href="#invitado">Ser invitado</a></li></ul></nav>
+  <div><h4>Redes</h4><ul>
+    <li><a href="https://www.youtube.com/@ericconc91">YouTube</a></li>
+    <li><a href="https://open.spotify.com/show/1FhghdQYFNCk3wc2WBR9wq">Spotify</a></li>
+    <li><a href="https://podcasts.apple.com/us/podcast/chingoneando/id1830393336">Apple Podcasts</a></li>
+    <li><a href="https://www.instagram.com/ericconc91">Instagram</a></li>
+    <li><a href="https://www.tiktok.com/@chingoneando91">TikTok</a></li>
+    <li><a href="https://www.facebook.com/profile.php?id=61553812139699">Facebook</a></li>
+  </ul></div>
+  <small>© 2026 Chingoneando · Eric con C</small>
+</div></footer>
+
+<script>
+{
+const S='https://podcasters.spotify.com/pod/show/chingoneando/episodes/';
+const E=[
+[75,'Nunca pierdas las ganas de vivir: hate, redes sociales y pedir ayuda','Luis Farfán','2026-12-08','mente','El hate y el chisme en redes, y la experiencia de Luis cuando perdió las ganas de vivir y se atrevió a pedir ayuda.','75-Nunca-pierdas-las-ganas-de-vivir-hate--redes-sociales-y-pedir-ayuda--Luis-Farfn-e3ti4p2'],
+[74,'¿Qué es ser maya? Tradiciones, raíces y cultura de Yucatán','Gibran el Yucateco','2026-11-26','cultura','Qué significa ser maya hoy, contado desde las historias de su familia, la música de la comunidad y las tradiciones yucatecas.','74-Qu-es-ser-MAYA--Tradiciones--races-y-cultura-de-Yucatn--Gibran-el-Yucateco-e3subp5'],
+[73,'Éxito, adaptación y propósito: ¿qué significa construir una buena vida?','Ricardo','2026-11-14','mente','Qué es el éxito, cómo piensa el consumidor y cuándo conviene adaptarse o poner límites.','73-xito--adaptacin-y-propsito-Qu-significa-construir-una-buena-vida---Ricardo--Mercadotecnia-e3sankl'],
+[72,'¿Existen los monstruos? Mitología, leyendas y seres siniestros','Gabo','2026-10-31','enigmas','Leyendas de monstruos de muchas culturas y por qué mitos tan parecidos aparecen en lugares tan lejanos.','72--EXISTEN-LOS-MONSTRUOS--Mitologa--leyendas-y-seres-siniestros-de-la-historia-e3rf9ui'],
+[71,'¿Quién dice que no puedes lograrlo? El episodio que cambió todo','Eric con C','2026-09-29','mente','Arranca la temporada 4: el episodio que me cambió la forma de pensar y lo que viene para el podcast.','71-Quin-dice-que-no-puedes-lograrlo---El-episodio-que-cambi-TODO-Chingoneando-T4-e3phm2m'],
+[70,'Física cuántica, Jacobo Grinberg y los grandes misterios del mundo','Gabriel García','2026-08-04','enigmas','Física cuántica, las investigaciones de Jacobo Grinberg, los sueños, la relatividad y la manipulación en los medios.','70-Fsica-Cuntica--Jacobo-Grinberg-y-los-Grandes-Misterios-del-mundo-con-Gabriel-Garcia-e3mpa52'],
+[69,'Antes de dejar tu país: la realidad de la inmigración','Israel Díaz','2026-07-14','migra','Su libro sobre emigrar: las expectativas que no se cumplen, la salud mental y lo que cuesta empezar de cero.','69--Antes-de-Dejar-tu-Pas-La-Realidad-de-la-Inmigracin--Israel-Daz-e3m262k'],
+[68,'Migrar, emprender y construir una mentalidad ganadora','Mared Pavón','2026-06-16','emprender','Cómo migró, levantó su negocio Mis Carnitas y aprendió de los fracasos con creatividad.','68--Mared-Pavn-Mis-Carnitas--Migrar--Emprender-y-Construir-una-Mentalidad-Ganadora-e3kie2q'],
+[67,'El Mundial 2026 cambiará el fútbol para siempre','Exon de la Torre','2026-05-28','cultura','Favoritos, la selección mexicana, la FIFA y todo lo que mueve el fútbol más allá de la cancha.','67--El-Mundial-2026-Cambiar-el-Ftbol-Para-Siempre--ft--Exon-de-la-Torre-e3juqbf'],
+[66,'Emprender lejos de casa: redes sociales, identidad y crecimiento personal','Sylvia','2026-04-14','emprender','Cómo construyó su marca Me sabe a mango después de salir de Venezuela.','66--Sylvia-Emprender-lejos-de-casa--Redes-sociales--identidad-y-crecimiento-personal-e3htsun'],
+[65,'Psicología, amor propio y mentalidad: el poder de amarte','Alessandra Da Rocha','2026-03-23','mente','Amor propio, emociones y creencias, a partir de su libro El Poder de Amarte.','65--Psicologa---Amor-Propio-y-Mentalidad--El-Poder-de-Amarte-con-Alessandra-Da-Rocha-e3gqc14'],
+[64,'Ser mamá en Canadá: migración, feminismo y maternidad sin red de apoyo','Jenny Olague','2026-03-05','migra','Criar a tres hijos como mamá migrante sin familia cerca, y su experiencia con una partera.','64-Jenny-Olague--Ser-Mam-en-Canad--Migracin--Feminismo-y-Maternidad-sin-Red-de-Apoyo-e3fv3jd'],
+[63,'Hambre, disciplina y sueños en Canadá','Diego MX','2026-02-20','cultura','Un rapero que construye su carrera musical en Canadá a base de disciplina y enfoque.','63--Diego-MX--Hambre--disciplina-y-sueos-en-Canad-e3f50j9'],
+[62,'Emprender sin romanticismo: Macho Alpha Barber y Taquería El Tapatío','Diego Sánchez','2026-01-28','emprender','Lo que nadie te cuenta de tener dos negocios en Toronto: una barbería y una taquería.','62-Emprender-sin-romanticismo-Macho-Alpha-Barber-y-Taquera-El-Tapato-en-Canad--Diego-Snchez-e3e9fl9'],
+[61,'Música independiente, juventud y crecimiento personal','Mikey Ruiz','2026-01-15','cultura','Hacer música independiente en Canadá, la presión de las redes y si los jóvenes le están echando ganas.','61-Mikey-Ruiz--Msica-independiente--juventud-y-crecimiento-personal-e3dlufq'],
+[60,'Inteligencia artificial: poder, control y futuro humano','Andy Q’Pasa','2026-01-06','mente','El impacto real de la IA: quién concentra el poder, los trabajos, el costo ambiental y las oportunidades de negocio.','60-Inteligencia-Artificial-poder--control-y-futuro-humano--Andy-QPasa-e3d80ns'],
+[59,'Más que un negocio: emprender, resistir y pertenecer','Luis · Holi Taco','2026-01-01','emprender','Los retos de abrir un negocio de comida mexicana en Canadá siendo inmigrante.','59--Ms-que-un-negocio-emprender--resistir-y-pertenecer--Holi-Taco-e3d0erm'],
+[58,'Emprender en la comedia en Canadá: negocio, mentalidad y stand up','Gaby Gabz','2025-12-31','emprender','Tratar la comedia como negocio: mentalidad, mentores e invertir en uno mismo.','58--Emprender-en-la-Comedia-en-Canad--Negocio--Mentalidad-y-Stand-Up-con-Gaby-Gabz-e3d0epu'],
+[57,'Sobrevivir y prosperar en Canadá: experiencia real de un inmigrante','Isra','2025-12-18','migra','La soledad, las etapas de adaptación y si de verdad valió la pena mudarse.','57--Sobrevivir-y-prosperar-en-Canad-experiencia-real-de-un-inmigrante-e3ch26l'],
+[56,'Viralidad, emprendimiento y crecimiento en redes','María del Mar','2025-12-10','emprender','Cómo construyó un negocio en redes, qué hace que algo se vuelva viral y cómo la IA cambia la creación de contenido.','56--Viralidad--Emprendimiento-y-Crecimiento-en-Redes-con-Mara-del-Mar-Qpasa-e3c5rn9'],
+[55,'Cómo convertir tu arte en un negocio real en Canadá','Lorena Lorenzo','2025-12-04','emprender','Vivir del arte: cuánto cobrar, crear comunidad y ser latina emprendedora en Canadá.','55--Cmo-convertir-tu-arte-en-un-negocio-real-en-Canad--Lorena-Lorenzo--ndigo-Tattoo-e3bpr3v'],
+[54,'La verdad sobre la marca personal: lo que nadie te dice','Dani Hernández','2025-11-25','emprender','Marca personal, mantenerse relevante, disciplina y cómo convertir habilidades en productos y contenido.','54--La-Verdad-Sobre-la-Marca-Personal-Lo-Que-Nadie-Te-Dice--Dani-Hernndez-e3bfcvm'],
+[53,'“Everybody wants to win…”: el camino real del liderazgo','Ricky Taco','2025-11-14','mente','Liderazgo, ego y disciplina de parte del director de música latina de Live Nation Canadá.','53--EVERYBODY-WANTS-TO-WIN--El-camino-real-del-liderazgo-con-Ricky-Taco-Live-Nation-e3auiin'],
+[52,'Cómo construir tu imperio en los negocios y nunca parar','Iván Casasola','2025-10-30','emprender','De trabajar en lujo en Dubái y en construcción en Canadá a levantar sus propios negocios en Toronto.','52--Cmo-construir-tu-imperio-en-los-negocios-y-nunca-parar--Ivn-Casasola-e3a85hm'],
+[51,'La salsa como revolución cultural','Walter','2025-10-17','cultura','La historia de la salsa, su crítica social y lo que significa para los latinos que vivimos fuera.','51-con-Walter---La-Salsa-como-Revolucin-Cultural-e39l56c'],
+[49,'La filosofía de la venta: entender, conectar y crecer','Fernando Roman','2025-10-08','mente','Vender como un acto de entender y servir primero a la otra persona.','49--La-Filosofa-de-la-Venta-Entender--Conectar-y-Crecer--con-Fernando-Roman-e3998j1'],
+[48,'Medios de comunicación, TikTok y filosofía de vida','Fercho Félix','2025-09-30','cultura','Cómo han cambiado los medios, el papel de TikTok y cómo pueden apoyar a los inmigrantes.','48--Fercho-Flix--Medios-de-comunicacin--TikTok--filosofa-de-vida-y-ms-e38r1pv'],
+[47,'La dura verdad detrás del éxito','Stephan Dyer','2025-09-19','mente','El éxito pasa por enfrentar el miedo y encontrar plenitud, no solo dinero o fama.','47-La-dura-verdad-detrs-del-xito--Stephan-Dyer-e38dlvt'],
+[46,'La dura verdad de estudiar actuación en el extranjero','Lucía Hudson','2025-09-11','migra','Estudiar actuación fuera y construir una carrera en medios entre México y Canadá.','46--Luca-Hudson-La-dura-verdad-de-estudiar-actuacin-en-el-extranjero-e382ms8'],
+[45,'Filosofía de vida, música y sueños desde Toronto','Javi Ice','2025-08-28','cultura','Dejó la criminología y el trabajo en aduanas para dedicarse a la música independiente en Toronto.','45--Javi-Ice-Filosofa-de-Vida--Msica-y-Sueos-desde-Toronto-e37ehri'],
+[44,'Los Warren: caos, historias y películas','Enigmas y Misterios','2025-08-16','enigmas','Ed y Lorraine Warren, sus casos más famosos y cuánto había de real y cuánto de show.','44---Enigmas-y-Misterios-Los-Warren--caos--historias-y-peliculas-e36trmu']
+];
+const T={todos:'Todos',migra:'Migración',emprender:'Emprender',mente:'Mente y filosofía',cultura:'Cultura y música',enigmas:'Enigmas y Misterios'};
+const M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fd=d=>{const[y,m,dd]=d.split('-');return `${+dd} ${M[m-1]} ${y}`};
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const yt=n=>`https://www.youtube.com/@ericconc91/search?query=%23${n}`;
+const F=E.slice(0,3).map(e=>e[0]);
+const FI={75:'yt75.jpg',74:'yt74.jpg',73:'yt73.jpg',72:'yt72.jpg',70:'yt70.jpg',69:'yt69.jpg',68:'yt68.jpg'};
+document.getElementById('feat').innerHTML=F.map(n=>E.find(e=>e[0]===n)).map(e=>`<article class="card">
+  <a class="im" href="${yt(e[0])}">${FI[e[0]]?`<img src="${FI[e[0]]}" alt="">`:`<span>#${e[0]}</span>`}</a>
+  <h3>${esc(e[1])}</h3><div class="g">${esc(e[2])}</div><p>${esc(e[5])}</p>
+  <div class="b"><a class="pill" href="${yt(e[0])}">Ver episodio</a><a class="pill" href="${S}${e[6]}">Spotify</a><a class="pill" href="https://podcasts.apple.com/us/podcast/chingoneando/id1830393336">Apple</a></div>
+</article>`).join('');
+const AP='https://podcasts.apple.com/us/podcast/chingoneando/id1830393336',AM='https://music.amazon.com/podcasts/c323fca5-84dc-4e5b-a549-85a50bdc3e1d',CB='https://castbox.fm/channel/id6757140',IH='https://www.iheart.com/podcast/269-chingoneando-348826728/';
+let all=false;const more=document.getElementById('more'),mtxt=document.querySelector('.more');
+more.addEventListener('click',()=>{all=!all;draw();if(!all)document.getElementById('episodios').scrollIntoView()});
+let cat='todos';
+try{const c=localStorage.getItem('chg-cat');if(c&&T[c])cat=c}catch(e){}
+const chips=document.getElementById('chips'),list=document.getElementById('list'),q=document.getElementById('q'),empty=document.getElementById('empty');
+function drawChips(){chips.innerHTML=Object.entries(T).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===cat}">${v}</button>`).join('')}
+function draw(){
+  const t=norm(q.value.trim());
+  const filtering=!!t||cat!=='todos';
+  const r=(all||filtering?E:E.filter(e=>e[0]>=70)).filter(e=>(cat==='todos'||e[4]===cat)&&(!t||norm(`#${e[0]} ${e[1]} ${e[2]} ${e[5]}`).includes(t)));
+  list.innerHTML=r.map(e=>`<article class="ep"><span class="n">#${e[0]}</span>
+    <div><h3>${esc(e[1])}</h3><div class="m"><i>${esc(e[2])}</i> · ${fd(e[3])} · ${T[e[4]]}</div><p>${esc(e[5])}</p></div>
+    <div class="b"><a class="pill yt" href="${yt(e[0])}">▶ Ver en YouTube</a><span class="au">
+      <a href="${S}${e[6]}" title="Spotify" aria-label="Escuchar en Spotify"><i class="si si-spotify"></i></a>
+      <a href="${AP}" title="Apple Podcasts" aria-label="Apple Podcasts"><i class="si si-applepodcasts"></i></a>
+      <a href="${AM}" title="Amazon Music" aria-label="Amazon Music"><i class="si si-amazonmusic"></i></a>
+      <a href="${CB}" title="Castbox" aria-label="Castbox"><i class="si si-castbox"></i></a>
+      <a href="${IH}" title="iHeartRadio" aria-label="iHeartRadio"><i class="si si-iheartradio"></i></a></span></div></article>`).join('');
+  more.hidden=filtering; mtxt.hidden=!(all||filtering);
+  more.textContent=all?'Mostrar menos':`Mostrar todos los episodios (${E.length})`;
+  empty.hidden=r.length>0;
+}
+chips.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;cat=b.dataset.k;try{localStorage.setItem('chg-cat',cat)}catch(e){}drawChips();draw()});
+q.addEventListener('input',draw);
+drawChips();draw();
+}
+</script>
+</body>
+</html>

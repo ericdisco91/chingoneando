@@ -86,6 +86,7 @@ def youtube_map():
 def main():
     eps = json.loads(FILE.read_text(encoding="utf8"))
     have = {e["n"]: e for e in eps}
+    newest = max(have) if have else 0  # solo se agregan episodios más nuevos que este
     root = ET.fromstring(get(RSS))
     yt = youtube_map()
     changed = False
@@ -110,6 +111,8 @@ def main():
                 changed = True
                 print(f"#{n}: agregado link de YouTube")
             continue
+        if n <= newest:
+            continue  # episodio viejo que no está en la página: se deja fuera a propósito
 
         name = re.sub(r"^#\s?\d+\s*[-–:|]?\s*", "", title)
         parts = [p.strip() for p in name.split("|")]

@@ -96,6 +96,39 @@ nav .l a:hover{background:#0a3a41;color:#fff}
   </div>
 </header>
 <style>
+.subs .head{max-width:720px}
+.subs .head p{color:var(--mute);margin:10px 0 0;font-size:17px}
+.plist{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(14px,2.4vw,28px);margin-top:28px}
+.plist a{display:grid;place-items:center;width:clamp(64px,8vw,84px);aspect-ratio:1;border-radius:50%;background:var(--paper);border:1.5px solid var(--line);color:var(--c);font-size:clamp(30px,3.6vw,40px);text-decoration:none;transition:transform .15s,border-color .15s}
+.plist a:hover{transform:translateY(-3px);border-color:var(--c)}
+</style>
+<section class="subs band" id="escuchar"><div class="wrap">
+  <div class="head">
+    <h2>Escúchalo donde sea que escuches tus podcasts</h2>
+    <p>Chingoneando está en audio en todas estas apps. Elige la tuya y dale seguir para no perderte ningún episodio.</p>
+  </div>
+  <div class="plist">
+    <a href="https://open.spotify.com/show/1FhghdQYFNCk3wc2WBR9wq" aria-label="Spotify" title="Spotify" style="--c:#1db954"><i class="si si-spotify"></i></a>
+    <a href="https://podcasts.apple.com/us/podcast/chingoneando/id1830393336" aria-label="Apple Podcasts" title="Apple Podcasts" style="--c:#9933cc"><i class="si si-applepodcasts"></i></a>
+    <a href="https://music.amazon.com/podcasts/c323fca5-84dc-4e5b-a549-85a50bdc3e1d" aria-label="Amazon Music" title="Amazon Music" style="--c:#1a98ff"><i class="si si-amazonmusic"></i></a>
+    <a href="https://castbox.fm/channel/id6757140" aria-label="Castbox" title="Castbox" style="--c:#f55b23"><i class="si si-castbox"></i></a>
+    <a href="https://www.iheart.com/podcast/269-chingoneando-348826728/" aria-label="iHeartRadio" title="iHeartRadio" style="--c:#c6002b"><i class="si si-iheartradio"></i></a>
+  </div>
+</div></section>
+<style>
+.cta{background:var(--warm);color:#1d0f02}
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.cta p{margin:10px 0 0;max-width:58ch;font-weight:500}
+.cta .pill{background:#1d0f02;border-color:#1d0f02;color:#fff4ea}
+</style>
+<section class="cta band" id="invitado"><div class="wrap">
+  <div>
+    <h2>¿Quieres ser invitado?</h2>
+    <p>Si tienes una historia, un oficio, un negocio o un conocimiento que valga la pena compartir, cuéntame de ti. Grabamos en Toronto.</p>
+  </div>
+  <a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLSd5JmlzSJWFIk5kYZRDS8JXBNM4vTId3jxO6hfv8ZUHIusMLA/viewform">Llenar formulario</a>
+</div></section>
+<style>
 .intro .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
 .intro h2{font-size:clamp(26px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em}
 .intro p{color:var(--mute);margin:0 0 14px;font-size:17px}
@@ -174,44 +207,13 @@ nav .l a:hover{background:#0a3a41;color:#fff}
 
 
 
-<style>
-.subs .head{max-width:720px}
-.subs .head p{color:var(--mute);margin:10px 0 0;font-size:17px}
-.plist{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(14px,2.4vw,28px);margin-top:28px}
-.plist a{display:grid;place-items:center;width:clamp(64px,8vw,84px);aspect-ratio:1;border-radius:50%;background:var(--paper);border:1.5px solid var(--line);color:var(--c);font-size:clamp(30px,3.6vw,40px);text-decoration:none;transition:transform .15s,border-color .15s}
-.plist a:hover{transform:translateY(-3px);border-color:var(--c)}
-</style>
-<section class="subs band" id="escuchar"><div class="wrap">
-  <div class="head">
-    <h2>Escúchalo donde sea que escuches tus podcasts</h2>
-    <p>Chingoneando está en audio en todas estas apps. Elige la tuya y dale seguir para no perderte ningún episodio.</p>
-  </div>
-  <div class="plist">
-    <a href="https://open.spotify.com/show/1FhghdQYFNCk3wc2WBR9wq" aria-label="Spotify" title="Spotify" style="--c:#1db954"><i class="si si-spotify"></i></a>
-    <a href="https://podcasts.apple.com/us/podcast/chingoneando/id1830393336" aria-label="Apple Podcasts" title="Apple Podcasts" style="--c:#9933cc"><i class="si si-applepodcasts"></i></a>
-    <a href="https://music.amazon.com/podcasts/c323fca5-84dc-4e5b-a549-85a50bdc3e1d" aria-label="Amazon Music" title="Amazon Music" style="--c:#1a98ff"><i class="si si-amazonmusic"></i></a>
-    <a href="https://castbox.fm/channel/id6757140" aria-label="Castbox" title="Castbox" style="--c:#f55b23"><i class="si si-castbox"></i></a>
-    <a href="https://www.iheart.com/podcast/269-chingoneando-348826728/" aria-label="iHeartRadio" title="iHeartRadio" style="--c:#c6002b"><i class="si si-iheartradio"></i></a>
-  </div>
-</div></section>
 
 
 
 
 
-<style>
-.cta{background:var(--warm);color:#1d0f02}
-.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
-.cta p{margin:10px 0 0;max-width:58ch;font-weight:500}
-.cta .pill{background:#1d0f02;border-color:#1d0f02;color:#fff4ea}
-</style>
-<section class="cta band" id="invitado"><div class="wrap">
-  <div>
-    <h2>¿Quieres ser invitado?</h2>
-    <p>Si tienes una historia, un oficio, un negocio o un conocimiento que valga la pena compartir, cuéntame de ti. Grabamos en Toronto.</p>
-  </div>
-  <a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLSd5JmlzSJWFIk5kYZRDS8JXBNM4vTId3jxO6hfv8ZUHIusMLA/viewform">Llenar formulario</a>
-</div></section>
+
+
 
 <style>
 .all .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}

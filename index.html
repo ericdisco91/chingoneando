@@ -78,7 +78,7 @@ nav .l a:hover{background:#0a3a41;color:#fff}
     <div class="wrap">
       <div>
         <p class="quote">“El conocimiento vale más que el dinero.”</p>
-        <p class="facts"><span>Eric con C</span><span>75 episodios</span><span>Temporada 4</span><span>Toronto</span></p>
+        <p class="facts"><span>Eric con C</span><span id="nep">75 episodios</span><span>Temporada 4</span><span>Toronto</span></p>
       </div>
       <div>
         <a class="newep" href="https://www.youtube.com/@ericconc91/search?query=%2375">
@@ -249,7 +249,7 @@ nav .l a:hover{background:#0a3a41;color:#fff}
   <div class="rows" id="list"></div>
   <p class="empty" id="empty" hidden>No encontré episodios con eso. Prueba otra palabra.</p>
   <div class="morebox"><button type="button" class="pill" id="more">Mostrar todos los episodios</button>
-  <p class="more">Aquí están del #44 al #75. Los anteriores están completos en <a href="https://www.youtube.com/@ericconc91">YouTube</a>.</p></div>
+  <p class="more">Aquí están del #<span id="lo">44</span> al #<span id="hi">75</span>. Los anteriores están completos en <a href="https://www.youtube.com/@ericconc91">YouTube</a>.</p></div>
 </div></section>
 
 
@@ -281,53 +281,29 @@ footer p{font-size:14px;margin:14px 0 0;max-width:36ch}
 </div></footer>
 
 <script>
-{
-const S='https://podcasters.spotify.com/pod/show/chingoneando/episodes/';
-const E=[
-[75,'Nunca pierdas las ganas de vivir: hate, redes sociales y pedir ayuda','Luis Farfán','2026-12-08','mente','El hate y el chisme en redes, y la experiencia de Luis cuando perdió las ganas de vivir y se atrevió a pedir ayuda.','75-Nunca-pierdas-las-ganas-de-vivir-hate--redes-sociales-y-pedir-ayuda--Luis-Farfn-e3ti4p2'],
-[74,'¿Qué es ser maya? Tradiciones, raíces y cultura de Yucatán','Gibran el Yucateco','2026-11-26','cultura','Qué significa ser maya hoy, contado desde las historias de su familia, la música de la comunidad y las tradiciones yucatecas.','74-Qu-es-ser-MAYA--Tradiciones--races-y-cultura-de-Yucatn--Gibran-el-Yucateco-e3subp5'],
-[73,'Éxito, adaptación y propósito: ¿qué significa construir una buena vida?','Ricardo','2026-11-14','mente','Qué es el éxito, cómo piensa el consumidor y cuándo conviene adaptarse o poner límites.','73-xito--adaptacin-y-propsito-Qu-significa-construir-una-buena-vida---Ricardo--Mercadotecnia-e3sankl'],
-[72,'¿Existen los monstruos? Mitología, leyendas y seres siniestros','Gabo','2026-10-31','enigmas','Leyendas de monstruos de muchas culturas y por qué mitos tan parecidos aparecen en lugares tan lejanos.','72--EXISTEN-LOS-MONSTRUOS--Mitologa--leyendas-y-seres-siniestros-de-la-historia-e3rf9ui'],
-[71,'¿Quién dice que no puedes lograrlo? El episodio que cambió todo','Eric con C','2026-09-29','mente','Arranca la temporada 4: el episodio que me cambió la forma de pensar y lo que viene para el podcast.','71-Quin-dice-que-no-puedes-lograrlo---El-episodio-que-cambi-TODO-Chingoneando-T4-e3phm2m'],
-[70,'Física cuántica, Jacobo Grinberg y los grandes misterios del mundo','Gabriel García','2026-08-04','enigmas','Física cuántica, las investigaciones de Jacobo Grinberg, los sueños, la relatividad y la manipulación en los medios.','70-Fsica-Cuntica--Jacobo-Grinberg-y-los-Grandes-Misterios-del-mundo-con-Gabriel-Garcia-e3mpa52'],
-[69,'Antes de dejar tu país: la realidad de la inmigración','Israel Díaz','2026-07-14','migra','Su libro sobre emigrar: las expectativas que no se cumplen, la salud mental y lo que cuesta empezar de cero.','69--Antes-de-Dejar-tu-Pas-La-Realidad-de-la-Inmigracin--Israel-Daz-e3m262k'],
-[68,'Migrar, emprender y construir una mentalidad ganadora','Mared Pavón','2026-06-16','emprender','Cómo migró, levantó su negocio Mis Carnitas y aprendió de los fracasos con creatividad.','68--Mared-Pavn-Mis-Carnitas--Migrar--Emprender-y-Construir-una-Mentalidad-Ganadora-e3kie2q'],
-[67,'El Mundial 2026 cambiará el fútbol para siempre','Exon de la Torre','2026-05-28','cultura','Favoritos, la selección mexicana, la FIFA y todo lo que mueve el fútbol más allá de la cancha.','67--El-Mundial-2026-Cambiar-el-Ftbol-Para-Siempre--ft--Exon-de-la-Torre-e3juqbf'],
-[66,'Emprender lejos de casa: redes sociales, identidad y crecimiento personal','Sylvia','2026-04-14','emprender','Cómo construyó su marca Me sabe a mango después de salir de Venezuela.','66--Sylvia-Emprender-lejos-de-casa--Redes-sociales--identidad-y-crecimiento-personal-e3htsun'],
-[65,'Psicología, amor propio y mentalidad: el poder de amarte','Alessandra Da Rocha','2026-03-23','mente','Amor propio, emociones y creencias, a partir de su libro El Poder de Amarte.','65--Psicologa---Amor-Propio-y-Mentalidad--El-Poder-de-Amarte-con-Alessandra-Da-Rocha-e3gqc14'],
-[64,'Ser mamá en Canadá: migración, feminismo y maternidad sin red de apoyo','Jenny Olague','2026-03-05','migra','Criar a tres hijos como mamá migrante sin familia cerca, y su experiencia con una partera.','64-Jenny-Olague--Ser-Mam-en-Canad--Migracin--Feminismo-y-Maternidad-sin-Red-de-Apoyo-e3fv3jd'],
-[63,'Hambre, disciplina y sueños en Canadá','Diego MX','2026-02-20','cultura','Un rapero que construye su carrera musical en Canadá a base de disciplina y enfoque.','63--Diego-MX--Hambre--disciplina-y-sueos-en-Canad-e3f50j9'],
-[62,'Emprender sin romanticismo: Macho Alpha Barber y Taquería El Tapatío','Diego Sánchez','2026-01-28','emprender','Lo que nadie te cuenta de tener dos negocios en Toronto: una barbería y una taquería.','62-Emprender-sin-romanticismo-Macho-Alpha-Barber-y-Taquera-El-Tapato-en-Canad--Diego-Snchez-e3e9fl9'],
-[61,'Música independiente, juventud y crecimiento personal','Mikey Ruiz','2026-01-15','cultura','Hacer música independiente en Canadá, la presión de las redes y si los jóvenes le están echando ganas.','61-Mikey-Ruiz--Msica-independiente--juventud-y-crecimiento-personal-e3dlufq'],
-[60,'Inteligencia artificial: poder, control y futuro humano','Andy Q’Pasa','2026-01-06','mente','El impacto real de la IA: quién concentra el poder, los trabajos, el costo ambiental y las oportunidades de negocio.','60-Inteligencia-Artificial-poder--control-y-futuro-humano--Andy-QPasa-e3d80ns'],
-[59,'Más que un negocio: emprender, resistir y pertenecer','Luis · Holi Taco','2026-01-01','emprender','Los retos de abrir un negocio de comida mexicana en Canadá siendo inmigrante.','59--Ms-que-un-negocio-emprender--resistir-y-pertenecer--Holi-Taco-e3d0erm'],
-[58,'Emprender en la comedia en Canadá: negocio, mentalidad y stand up','Gaby Gabz','2025-12-31','emprender','Tratar la comedia como negocio: mentalidad, mentores e invertir en uno mismo.','58--Emprender-en-la-Comedia-en-Canad--Negocio--Mentalidad-y-Stand-Up-con-Gaby-Gabz-e3d0epu'],
-[57,'Sobrevivir y prosperar en Canadá: experiencia real de un inmigrante','Isra','2025-12-18','migra','La soledad, las etapas de adaptación y si de verdad valió la pena mudarse.','57--Sobrevivir-y-prosperar-en-Canad-experiencia-real-de-un-inmigrante-e3ch26l'],
-[56,'Viralidad, emprendimiento y crecimiento en redes','María del Mar','2025-12-10','emprender','Cómo construyó un negocio en redes, qué hace que algo se vuelva viral y cómo la IA cambia la creación de contenido.','56--Viralidad--Emprendimiento-y-Crecimiento-en-Redes-con-Mara-del-Mar-Qpasa-e3c5rn9'],
-[55,'Cómo convertir tu arte en un negocio real en Canadá','Lorena Lorenzo','2025-12-04','emprender','Vivir del arte: cuánto cobrar, crear comunidad y ser latina emprendedora en Canadá.','55--Cmo-convertir-tu-arte-en-un-negocio-real-en-Canad--Lorena-Lorenzo--ndigo-Tattoo-e3bpr3v'],
-[54,'La verdad sobre la marca personal: lo que nadie te dice','Dani Hernández','2025-11-25','emprender','Marca personal, mantenerse relevante, disciplina y cómo convertir habilidades en productos y contenido.','54--La-Verdad-Sobre-la-Marca-Personal-Lo-Que-Nadie-Te-Dice--Dani-Hernndez-e3bfcvm'],
-[53,'“Everybody wants to win…”: el camino real del liderazgo','Ricky Taco','2025-11-14','mente','Liderazgo, ego y disciplina de parte del director de música latina de Live Nation Canadá.','53--EVERYBODY-WANTS-TO-WIN--El-camino-real-del-liderazgo-con-Ricky-Taco-Live-Nation-e3auiin'],
-[52,'Cómo construir tu imperio en los negocios y nunca parar','Iván Casasola','2025-10-30','emprender','De trabajar en lujo en Dubái y en construcción en Canadá a levantar sus propios negocios en Toronto.','52--Cmo-construir-tu-imperio-en-los-negocios-y-nunca-parar--Ivn-Casasola-e3a85hm'],
-[51,'La salsa como revolución cultural','Walter','2025-10-17','cultura','La historia de la salsa, su crítica social y lo que significa para los latinos que vivimos fuera.','51-con-Walter---La-Salsa-como-Revolucin-Cultural-e39l56c'],
-[49,'La filosofía de la venta: entender, conectar y crecer','Fernando Roman','2025-10-08','mente','Vender como un acto de entender y servir primero a la otra persona.','49--La-Filosofa-de-la-Venta-Entender--Conectar-y-Crecer--con-Fernando-Roman-e3998j1'],
-[48,'Medios de comunicación, TikTok y filosofía de vida','Fercho Félix','2025-09-30','cultura','Cómo han cambiado los medios, el papel de TikTok y cómo pueden apoyar a los inmigrantes.','48--Fercho-Flix--Medios-de-comunicacin--TikTok--filosofa-de-vida-y-ms-e38r1pv'],
-[47,'La dura verdad detrás del éxito','Stephan Dyer','2025-09-19','mente','El éxito pasa por enfrentar el miedo y encontrar plenitud, no solo dinero o fama.','47-La-dura-verdad-detrs-del-xito--Stephan-Dyer-e38dlvt'],
-[46,'La dura verdad de estudiar actuación en el extranjero','Lucía Hudson','2025-09-11','migra','Estudiar actuación fuera y construir una carrera en medios entre México y Canadá.','46--Luca-Hudson-La-dura-verdad-de-estudiar-actuacin-en-el-extranjero-e382ms8'],
-[45,'Filosofía de vida, música y sueños desde Toronto','Javi Ice','2025-08-28','cultura','Dejó la criminología y el trabajo en aduanas para dedicarse a la música independiente en Toronto.','45--Javi-Ice-Filosofa-de-Vida--Msica-y-Sueos-desde-Toronto-e37ehri'],
-[44,'Los Warren: caos, historias y películas','Enigmas y Misterios','2025-08-16','enigmas','Ed y Lorraine Warren, sus casos más famosos y cuánto había de real y cuánto de show.','44---Enigmas-y-Misterios-Los-Warren--caos--historias-y-peliculas-e36trmu']
-];
+(async()=>{
+let D=[];
+try{const r=await fetch('episodes.json',{cache:'no-cache'});D=await r.json();}catch(err){}
+D.sort((a,b)=>b.n-a.n);
+const E=D.map(e=>[e.n,e.title,e.guest,e.date,e.cat,e.sum,e.spotify,e.yt,e.thumb]);
+if(D[0]){const z=D[0],ne=document.querySelector('.newep');
+  ne.href=z.yt||`https://www.youtube.com/@ericconc91/search?query=%23${z.n}`;
+  if(z.thumb)ne.querySelector('img').src=z.thumb;
+  ne.querySelector('small').textContent=`Nuevo episodio · #${z.n}`;
+  ne.querySelector('b').textContent=z.title.split(/[:¿?]/).filter(s=>s.trim())[0].trim();
+  ne.querySelector('i').textContent=`con ${z.guest}`;
+  document.getElementById('nep').textContent=`${z.n} episodios`;}
 const T={todos:'Todos',migra:'Migración',emprender:'Emprender',mente:'Mente y filosofía',cultura:'Cultura y música',enigmas:'Enigmas y Misterios'};
 const M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fd=d=>{const[y,m,dd]=d.split('-');return `${+dd} ${M[m-1]} ${y}`};
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const yt=n=>`https://www.youtube.com/@ericconc91/search?query=%23${n}`;
+const yt=e=>e[7]||`https://www.youtube.com/@ericconc91/search?query=%23${e[0]}`;
 const F=E.slice(0,3).map(e=>e[0]);
-const FI={75:'yt75.jpg',74:'yt74.jpg',73:'yt73.jpg',72:'yt72.jpg',70:'yt70.jpg',69:'yt69.jpg',68:'yt68.jpg'};
 document.getElementById('feat').innerHTML=F.map(n=>E.find(e=>e[0]===n)).map(e=>`<article class="card">
-  <a class="im" href="${yt(e[0])}">${FI[e[0]]?`<img src="${FI[e[0]]}" alt="">`:`<span>#${e[0]}</span>`}</a>
+  <a class="im" href="${yt(e)}">${e[8]?`<img src="${e[8]}" alt="">`:`<span>#${e[0]}</span>`}</a>
   <h3>${esc(e[1])}</h3><div class="g">${esc(e[2])}</div><p>${esc(e[5])}</p>
-  <div class="b"><a class="pill" href="${yt(e[0])}">Ver episodio</a><a class="pill" href="${S}${e[6]}">Spotify</a><a class="pill" href="https://podcasts.apple.com/us/podcast/chingoneando/id1830393336">Apple</a></div>
+  <div class="b"><a class="pill" href="${yt(e)}">Ver episodio</a><a class="pill" href="${e[6]}">Spotify</a><a class="pill" href="https://podcasts.apple.com/us/podcast/chingoneando/id1830393336">Apple</a></div>
 </article>`).join('');
 const AP='https://podcasts.apple.com/us/podcast/chingoneando/id1830393336',AM='https://music.amazon.com/podcasts/c323fca5-84dc-4e5b-a549-85a50bdc3e1d',CB='https://castbox.fm/channel/id6757140',IH='https://www.iheart.com/podcast/269-chingoneando-348826728/';
 let all=false;const more=document.getElementById('more'),mtxt=document.querySelector('.more');
@@ -339,11 +315,11 @@ function drawChips(){chips.innerHTML=Object.entries(T).map(([k,v])=>`<button typ
 function draw(){
   const t=norm(q.value.trim());
   const filtering=!!t||cat!=='todos';
-  const r=(all||filtering?E:E.filter(e=>e[0]>=70)).filter(e=>(cat==='todos'||e[4]===cat)&&(!t||norm(`#${e[0]} ${e[1]} ${e[2]} ${e[5]}`).includes(t)));
+  const r=(all||filtering?E:E.slice(0,6)).filter(e=>(cat==='todos'||e[4]===cat)&&(!t||norm(`#${e[0]} ${e[1]} ${e[2]} ${e[5]}`).includes(t)));
   list.innerHTML=r.map(e=>`<article class="ep"><span class="n">#${e[0]}</span>
     <div><h3>${esc(e[1])}</h3><div class="m"><i>${esc(e[2])}</i> · ${fd(e[3])} · ${T[e[4]]}</div><p>${esc(e[5])}</p></div>
-    <div class="b"><a class="pill yt" href="${yt(e[0])}">▶ Ver en YouTube</a><span class="au">
-      <a href="${S}${e[6]}" title="Spotify" aria-label="Escuchar en Spotify"><i class="si si-spotify"></i></a>
+    <div class="b"><a class="pill yt" href="${yt(e)}">▶ Ver en YouTube</a><span class="au">
+      <a href="${e[6]}" title="Spotify" aria-label="Escuchar en Spotify"><i class="si si-spotify"></i></a>
       <a href="${AP}" title="Apple Podcasts" aria-label="Apple Podcasts"><i class="si si-applepodcasts"></i></a>
       <a href="${AM}" title="Amazon Music" aria-label="Amazon Music"><i class="si si-amazonmusic"></i></a>
       <a href="${CB}" title="Castbox" aria-label="Castbox"><i class="si si-castbox"></i></a>
@@ -354,8 +330,9 @@ function draw(){
 }
 chips.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;cat=b.dataset.k;try{localStorage.setItem('chg-cat',cat)}catch(e){}drawChips();draw()});
 q.addEventListener('input',draw);
+if(E.length){document.getElementById('hi').textContent=E[0][0];document.getElementById('lo').textContent=E[E.length-1][0];}
 drawChips();draw();
-}
+})();
 </script>
 </body>
 </html>

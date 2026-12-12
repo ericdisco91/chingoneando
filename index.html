@@ -292,7 +292,7 @@ if(D[0]){const z=D[0],ne=document.querySelector('.newep');
   ne.href=z.yt||`https://www.youtube.com/@ericconc91/search?query=%23${z.n}`;
   if(z.thumb)ne.querySelector('img').src=z.thumb;
   ne.querySelector('small').textContent=`Nuevo episodio · #${z.n}`;
-  ne.querySelector('b').textContent=z.title.split(/[:¿?]/).filter(s=>s.trim())[0].trim();
+  const q=z.title.match(/^¿[^?]*\?/);ne.querySelector('b').textContent=(q?q[0]:z.title.split(':')[0]).trim();
   ne.querySelector('i').textContent=`con ${z.guest}`;
   document.getElementById('nep').textContent=`${z.n} episodios`;}
 const T={todos:'Todos',migra:'Migración',emprender:'Emprender',mente:'Mente y filosofía',cultura:'Cultura y música',enigmas:'Enigmas y Misterios'};

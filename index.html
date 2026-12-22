@@ -172,11 +172,12 @@ nav .l a:hover{background:#0a3a41;color:#fff}
 .tmm h2{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;font-size:clamp(44px,7vw,84px);line-height:.98;color:#fff}
 .tmm h2 span{color:var(--cyan)}
 .tmm p{color:#b8d6d8;margin:0 0 14px;font-size:17px}
-.tm{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:18px;margin-top:22px;padding:14px;border-radius:16px;background:#0a3a41;border:1px solid #14535b}
-.tth{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:9/12;border-radius:10px;background:linear-gradient(160deg,#0b2f33,#031a1e);text-decoration:none;color:#fff;text-align:center;overflow:hidden}
+.tm{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:18px;margin-top:22px;padding:14px;border-radius:16px;background:#0a3a41;border:1px solid #14535b}
+.tth{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;align-self:start;border-radius:10px;background:linear-gradient(160deg,#0b2f33,#031a1e);text-decoration:none;color:#fff;text-align:center;overflow:hidden}
+.tth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tth span{font-family:Anton,Impact,sans-serif;font-size:26px;line-height:1.05}
 .tth em{font-style:normal;color:#ffd21f;font-size:36px}
-.tth i{position:absolute;right:10px;bottom:10px;font-style:normal;background:var(--warm);color:#1d0f02;border-radius:999px;width:34px;height:34px;display:grid;place-items:center;font-size:14px}
+.tth i{z-index:1;position:absolute;right:10px;bottom:10px;font-style:normal;background:var(--warm);color:#1d0f02;border-radius:999px;width:34px;height:34px;display:grid;place-items:center;font-size:14px}
 .tb{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .tb small{color:var(--warm);font-weight:700;font-size:13px}
 .tb h3{color:#fff;font-size:22px;line-height:1.2}
@@ -192,12 +193,12 @@ nav .l a:hover{background:#0a3a41;color:#fff}
     <p>Cada lunes, dos minutos con algo que aprendí: de la vida lejos de casa, de los invitados y de mis propios errores.</p>
     <p>Sin rodeos y sin fórmulas. Lo que me ha servido a mí, por si te sirve a ti.</p>
     <article class="tm">
-      <a class="tth" href="https://www.youtube.com/shorts/_21ofCCriII" aria-label="Ver el video en YouTube"><span>MIEDO AL<br><em>DINERO</em></span><i>▶</i></a>
+      <a class="tth" id="tmm-link" href="https://www.youtube.com/watch?v=9KlHJhAsNI4" aria-label="Ver el video en YouTube"><img id="tmm-img" src="https://i.ytimg.com/vi/9KlHJhAsNI4/hqdefault.jpg" alt=""><i>▶</i></a>
       <div class="tb">
-        <small>#1 · Lunes 7 de diciembre de 2026</small>
-        <h3>Tengo 35 años y me daba miedo ver mi dinero</h3>
-        <p>Mis finanzas eran un desastre y no las quería ver. A los 35 no tenía nada planeado para el futuro ni sabía nada de inversiones. El miedo al dinero es algo que mucha gente siente y casi nadie dice en voz alta, así que aquí lo digo yo.</p>
-        <a class="pill hot" href="https://www.youtube.com/shorts/_21ofCCriII">▶ Ver en YouTube</a>
+        <small id="tmm-meta">#1 · Lunes 7 de diciembre de 2026</small>
+        <h3 id="tmm-title">Tengo 35 años y me daba miedo ver mi dinero</h3>
+        <p id="tmm-sum">Mis finanzas eran un desastre y no las quería ver. A los 35 no tenía nada planeado para el futuro ni sabía nada de inversiones. El miedo al dinero es algo que mucha gente siente y casi nadie dice en voz alta, así que aquí lo digo yo.</p>
+        <a class="pill hot" id="tmm-btn" href="https://www.youtube.com/watch?v=9KlHJhAsNI4">▶ Ver en YouTube</a>
       </div>
     </article>
   </div>
@@ -335,6 +336,18 @@ q.addEventListener('input',draw);
 if(E.length){document.getElementById('hi').textContent=E[0][0];document.getElementById('lo').textContent=E[E.length-1][0];}
 drawChips();draw();
 })();
+</script>
+<script>
+(async()=>{try{
+  const r=await fetch('tmm.json',{cache:'no-cache'});const L=await r.json();L.sort((a,b)=>b.n-a.n);const t=L[0];if(!t)return;
+  const D=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],Mo=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const [y,m,d]=t.date.split('-').map(Number);const wd=D[new Date(Date.UTC(y,m-1,d)).getUTCDay()];
+  document.getElementById('tmm-meta').textContent=`#${t.n} · ${wd[0].toUpperCase()+wd.slice(1)} ${d} de ${Mo[m-1]} de ${y}`;
+  document.getElementById('tmm-title').textContent=t.title;
+  const s=document.getElementById('tmm-sum');if(t.sum){s.textContent=t.sum;s.hidden=false}else s.hidden=true;
+  document.getElementById('tmm-link').href=t.yt;document.getElementById('tmm-btn').href=t.yt;
+  const im=document.getElementById('tmm-img');im.onerror=()=>{im.onerror=null;im.src=t.thumb.replace('maxresdefault','hqdefault')};im.src=t.thumb;
+}catch(e){}})();
 </script>
 </body>
 </html>

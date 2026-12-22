@@ -24,6 +24,6 @@ jobs:
           if git diff --quiet; then echo "Nada nuevo"; exit 0; fi
           git config user.name "chingoneando-bot"
           git config user.email "chingoneando-bot@users.noreply.github.com"
-          git add episodes.json
+          git add episodes.json tmm.json
           git commit -m "Episodios actualizados automáticamente"
           git push

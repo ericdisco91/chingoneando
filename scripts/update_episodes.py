@@ -16,9 +16,12 @@ from pathlib import Path
 RSS = "https://anchor.fm/s/e35533fc/podcast/rss"
 YT_FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=UCUqvPxCuhPrFIJ1tE3WLRNg"
 FILE = Path(__file__).resolve().parent.parent / "episodes.json"
+TMM_FILE = Path(__file__).resolve().parent.parent / "tmm.json"
 ITUNES = "{http://www.itunes.com/dtds/podcast-1.0.dtd}"
 ATOM = "{http://www.w3.org/2005/Atom}"
 YT = "{http://www.youtube.com/xml/schemas/2015}"
+MEDIA = "{http://search.yahoo.com/mrss/}"
+TMM_RE = re.compile(r"(2|two|dos)\s*minut[eo]s?\s*monday", re.I)
 
 # Palabras que deciden la categoría (se revisan en este orden).
 CATS = [
@@ -83,7 +86,54 @@ def youtube_map():
     return found
 
 
+def update_tmm():
+    """Two Minutes Monday: videos completos (no Shorts) con '2 Minutes Monday' en el título."""
+    from datetime import datetime, timedelta
+    try:
+        root = ET.fromstring(get(YT_FEED))
+    except Exception as e:
+        print("YouTube feed no disponible (TMM):", e)
+        return
+    items = json.loads(TMM_FILE.read_text(encoding="utf8")) if TMM_FILE.exists() else []
+    known = {i["yt"].split("v=")[-1]: i for i in items}
+    found = []
+    for entry in root.findall(f"{ATOM}entry"):
+        title = entry.findtext(f"{ATOM}title") or ""
+        vid = entry.findtext(f"{YT}videoId")
+        link = entry.find(f"{ATOM}link").get("href", "")
+        if not vid or "/shorts/" in link or not TMM_RE.search(title):
+            continue
+        pub = datetime.fromisoformat((entry.findtext(f"{ATOM}published") or "").replace("Z", "+00:00"))
+        date = (pub - timedelta(hours=5)).strftime("%Y-%m-%d")  # hora de Toronto
+        group = entry.find(f"{MEDIA}group")
+        desc = group.findtext(f"{MEDIA}description") if group is not None else ""
+        found.append((pub, vid, title, date, desc))
+    changed = False
+    for pub, vid, title, date, desc in sorted(found):
+        clean_title = re.sub(r"\s*[|\-–]\s*(2|two|dos)\s*minut[eo]s?\s*monday.*$", "", title, flags=re.I).strip()
+        clean_title = re.sub(r"#\S+", "", clean_title).strip() or title
+        if vid in known:
+            it = known[vid]
+            if not it.get("sum") and desc:
+                it["sum"] = summary(desc, 260)
+                changed = True
+            continue
+        n = max([i["n"] for i in items], default=0) + 1
+        it = {"n": n, "title": clean_title, "date": date,
+              "yt": f"https://www.youtube.com/watch?v={vid}",
+              "thumb": f"https://i.ytimg.com/vi/{vid}/maxresdefault.jpg",
+              "sum": summary(desc, 260) if desc else ""}
+        items.append(it); known[vid] = it; changed = True
+        print(f"2 Minutes Monday #{n}: {clean_title}")
+    if changed:
+        items.sort(key=lambda i: i["n"], reverse=True)
+        TMM_FILE.write_text(json.dumps(items, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+    else:
+        print("Two Minutes Monday sin cambios.")
+
+
 def main():
+    update_tmm()
     eps = json.loads(FILE.read_text(encoding="utf8"))
     have = {e["n"]: e for e in eps}
     newest = max(have) if have else 0  # solo se agregan episodios más nuevos que este
